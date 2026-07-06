@@ -63,7 +63,6 @@ form.addEventListener('submit', (event) => {
     globalMessage.textContent = 'Le formulaire contient des erreurs.'
     globalMessage.className = 'global-message'
     firstInvalidField.focus()
-    // TODO : annoncer le message global avec aria-live
     return
   }
 
