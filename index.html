@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ateliers Cepegra</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <!-- Exercice : cette page contient volontairement des problèmes d'accessibilité à corriger. -->
+  <a href="#content" class="hidden">Aller au contenu principal</a>
+  <header class="topbar">
+    <div class="brand">Cepegra Workshops</div>
+    <nav>
+      <ul class="menu">
+        <li><a href="#" class="menu-item">Accueil</a></li>
+        <li><a href="atelier.html" class="menu-item">Ateliers</a></li>
+        <li><a href="inscription.html" class="menu-item">Inscription</a></li>
+        <li><a href="contac t.html" class="menu-item">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p id="web" class="eyebrow">Formation web</p>
+    <h1 aria-describedby="web" class="fake-h1">Réservez votre atelier</h1>
+    <p>
+      Choisissez un atelier et complétez le formulaire d'inscription.
+      La page fonctionne visuellement, mais elle doit être rendue accessible.
+    </p>
+  </section>
+
+  <div class="layout">
+    <main id="content" class="content">
+      <div class="panel">
+        <h2 class="section-title">Ateliers disponibles</h2>
+
+        <article class="workshop-card">
+          <h3 id="accessibility">Découverte de l'accessibilité web</h3>
+          <p>Comprendre les bases : sémantique HTML, navigation clavier et lecteurs d'écran.</p>
+          <button aria-controls="details-a11y" class="details-toggle" aria-describedby="accessibility" data-target="details-a11y">Voir détails</button>
+          <div class="details" id="details-a11y" hidden>
+            <p>Durée : 3 heures. Niveau : débutant. Objectif : auditer une interface simple.</p>
+          </div>
+        </article>
+
+        <article class="workshop-card">
+          <h3 id="dynamic">ARIA pour interfaces dynamiques</h3>
+          <p>Utiliser ARIA correctement pour les messages, accordéons et composants interactifs.</p>
+          <button aria-controls="details-aria" aria-describedby="dynamic" class="details-toggle" data-target="details-aria">Voir détails</button>
+          <div class="details" id="details-aria" hidden>
+            <p>Durée : 4 heures. Niveau : intermédiaire. Objectif : corriger des composants dynamiques.</p>
+          </div>
+        </article>
+
+        <article class="workshop-card">
+          <h3 id="nvda">Tests avec NVDA</h3>
+          <p>Apprendre à vérifier une page avec un lecteur d'écran et la navigation clavier.</p>
+          <button aria-controls="details-nvda" aria-describedby="nvda" class="details-toggle" data-target="details-nvda">Voir détails</button>
+          <div class="details" id="details-nvda" hidden>
+            <p>Durée : 2 heures. Niveau : intermédiaire. Objectif : produire un audit rapide.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="panel">
+        <form id="registration-form">
+          <h2 class="section-title">Formulaire d'inscription</h2>
+          <div class="field">
+            <label for="fullname">Nom complet</label>
+            <input aria-required="true" id="fullname" name="fullname" type="text" />
+            <p class="help">Exemple : Marie Dupont</p>
+            <p class="error" id="fullname-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input aria-required="true" id="email" name="email" type="email" />
+            <p class="help">Nous utiliserons cet email pour confirmer l'inscription.</p>
+            <p class="error" id="email-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="workshop">Atelier souhaité</label>
+            <select aria-required="true" id="workshop" name="workshop">
+              <option value="">Choisir un atelier</option>
+              <option>Découverte de l'accessibilité web</option>
+              <option>ARIA pour interfaces dynamiques</option>
+              <option>Tests avec NVDA</option>
+            </select>
+            <p class="error" id="workshop-error"></p>
+          </div>
+
+          <div class="field checkbox-field">
+            <input aria-required="true" id="terms" name="terms" type="checkbox" />
+            <label for="terms">J'accepte les conditions d'inscription</label>
+            <p class="error" id="terms-error"></p>
+          </div>
+
+          <button type="submit" class="primary-button">Valider l'inscription</button>
+        </form>
+
+        <p id="global-message" class="global-message"></p>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="panel">
+        <h2 class="section-title">Informations pratiques</h2>
+        <p>Lieu : Cepegra, Gosselies</p>
+        <p>Public : stagiaires et compétiteurs web</p>
+        <button id="open-modal" class="secondary-button">Confirmer ma présence</button>
+      </div>
+    </aside>
+  </div>
+
+  <div role="dialog" aria-modal="true" aria-labelledby="modal-title" id="confirm-modal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <button id="close-modal" class="modal-close">×</button>
+      <h2 id="modal-title" class="modal-title">Confirmation</h2>
+      <p>Votre présence sera confirmée après validation du formulaire.</p>
+      <button id="confirm-modal-action" class="primary-button">Compris</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

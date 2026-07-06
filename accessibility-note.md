@@ -1,0 +1,6 @@
+- Manque une zone pour le contenu principal
+- Manque une zone nav pour la navigation du site web
+- Header uniquement pour les ateliers utilisé rendant la navigation par header impossible dans le reste de la page
+- Form input les labels ne sont pas associés aux champs de formulaire on est donc aveugle sur ce que l'on rentre dans le formulaire et le formulaire n'indique pas non plus quel genre de formulaire il s'agit (contact, newsletter, etc.)
+- Les liens du nav ne sont pas des anchors NVDA ne sait donc pas qu'il s'agit de liens 
+- Les boutons "voir details" ne donnent pas d'information sur il s'agit des détails de quoi, il faudrait ajouter un aria-label pour préciser le contexte
